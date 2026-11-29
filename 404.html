@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WBXuLXYIT1EhtIcVOBqaVAL4FVk0CIBBupzOCmCSfUE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lPpiAE2NZ+7Qqb0o8FC4eCCB3E4C1qxbazdXe1/KmcE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
 
 
   <style>
@@ -225,9 +225,10 @@
       <div class="sidebar">
         <div class="sidebar-top">
           <div class="glitch-text" data-text="404">404</div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="btn" id="btn-mute" style="padding: 4px 8px; font-size: 0.72rem;" title="Toggle Sound">SFX</button>
-            <button type="button" class="btn" id="btn-pause" style="padding: 4px 10px; font-size: 0.76rem;">PAUSE</button>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <button type="button" class="btn" id="btn-bgm" style="padding: 4px 6px; font-size: 0.7rem;" title="Toggle Music">BGM</button>
+            <button type="button" class="btn" id="btn-mute" style="padding: 4px 6px; font-size: 0.7rem;" title="Toggle SFX">SFX</button>
+            <button type="button" class="btn" id="btn-pause" style="padding: 4px 8px; font-size: 0.72rem;">PAUSE</button>
           </div>
         </div>
         
@@ -335,23 +336,46 @@
 
     const HIGH_SCORE_KEY = 'pxecore_tetris_highscore';
     const MUTE_KEY = 'pxecore_tetris_muted';
+    const BGM_MUTE_KEY = 'pxecore_tetris_bgm_muted';
     let highScore = StorageManager.get(HIGH_SCORE_KEY, 0);
     let sessionBestScore = highScore;
     let sfxMuted = StorageManager.get(MUTE_KEY, 0) === 1;
+    let bgmMuted = StorageManager.get(BGM_MUTE_KEY, 0) === 1;
     const btnMute = document.getElementById('btn-mute');
-    const syncMuteBtn = () => {
-      if (!btnMute) return;
-      btnMute.textContent = sfxMuted ? 'MUTE' : 'SFX';
-      btnMute.style.opacity = sfxMuted ? '0.6' : '1';
-      btnMute.setAttribute('aria-pressed', sfxMuted ? 'true' : 'false');
+    const btnBgm = document.getElementById('btn-bgm');
+    const syncAudioBtns = () => {
+      if (btnMute) {
+        btnMute.style.opacity = sfxMuted ? '0.45' : '1';
+        btnMute.style.textDecoration = sfxMuted ? 'line-through' : 'none';
+        btnMute.setAttribute('aria-pressed', sfxMuted ? 'true' : 'false');
+      }
+      if (btnBgm) {
+        btnBgm.style.opacity = bgmMuted ? '0.45' : '1';
+        btnBgm.style.textDecoration = bgmMuted ? 'line-through' : 'none';
+        btnBgm.setAttribute('aria-pressed', bgmMuted ? 'true' : 'false');
+      }
     };
-    syncMuteBtn();
+    syncAudioBtns();
     if (btnMute) {
       btnMute.addEventListener('click', () => {
         sfxMuted = !sfxMuted;
         StorageManager.set(MUTE_KEY, sfxMuted ? 1 : 0);
-        syncMuteBtn();
+        syncAudioBtns();
+        if (!sfxMuted) initAudio();
         btnMute.blur();
+      });
+    }
+    if (btnBgm) {
+      btnBgm.addEventListener('click', () => {
+        bgmMuted = !bgmMuted;
+        StorageManager.set(BGM_MUTE_KEY, bgmMuted ? 1 : 0);
+        syncAudioBtns();
+        if (bgmMuted) {
+          bgm.pause();
+        } else if (gameActive && !isPaused && (!gameOverOverlay || gameOverOverlay.style.display !== 'flex')) {
+          bgm.resume();
+        }
+        btnBgm.blur();
       });
     }
     if (elHighScore) elHighScore.innerText = highScore.toLocaleString();
@@ -394,6 +418,39 @@
         osc.stop(now + duration);
       } catch (e) {}
     }
+
+    const bgm = (() => {
+      // Audio: "Tetris Theme (Korobeiniki) - Arranged for Piano" by Gregor Quendel
+      // Source: Pixabay (ID 186249), Pixabay Content License
+      const track = new Audio(location.protocol === 'file:' ? 'media/tetris.opus' : '/media/tetris.opus');
+      track.loop = true;
+      track.preload = 'none';
+      track.volume = 0.45;
+
+      function safePlay() {
+        if (bgmMuted) return;
+        const p = track.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+
+      return {
+        start() {
+          try { track.currentTime = 0; } catch (e) {}
+          safePlay();
+        },
+        pause() {
+          track.pause();
+        },
+        resume() {
+          if (bgmMuted || !track.paused) return;
+          safePlay();
+        },
+        stop() {
+          track.pause();
+          try { track.currentTime = 0; } catch (e) {}
+        }
+      };
+    })();
 
     const sfx = {
       move: () => playTone(340, 'triangle', 0.035, 0.05),
@@ -996,6 +1053,7 @@
 
     function triggerGameOver() {
       gameActive = false;
+      bgm.stop();
       sfx.gameOver();
       screenShake = 10.0;
 
@@ -1267,7 +1325,10 @@
       pauseOverlay.style.display = isPaused ? 'flex' : 'none';
       btnPause.innerText = isPaused ? 'RESUME' : 'PAUSE';
       btnPause.classList.toggle('accent', isPaused);
-      if (!isPaused) {
+      if (isPaused) {
+        bgm.pause();
+      } else {
+        bgm.resume();
         lastTime = performance.now();
         requestAnimationFrame(update);
       }
@@ -1306,6 +1367,7 @@
 
       playerReset();
       updateUI();
+      bgm.start();
       lastTime = performance.now();
       requestAnimationFrame(update);
     }
