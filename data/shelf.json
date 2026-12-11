@@ -419,6 +419,33 @@
       "color": "#264653",
       "source": "https://covers.openlibrary.org/b/id/14420637-L.jpg",
       "note": ""
+    },
+    {
+      "title": "The Selfish Gene",
+      "creator": "Richard Dawkins",
+      "year": "1976",
+      "status": "next",
+      "color": "#1E3B2B",
+      "source": "https://covers.openlibrary.org/b/id/133936-L.jpg",
+      "note": ""
+    },
+    {
+      "title": "The Prince",
+      "creator": "Niccolò Machiavelli",
+      "year": "1532",
+      "status": "next",
+      "color": "#5B1E1E",
+      "source": "https://covers.openlibrary.org/b/id/12726168-L.jpg",
+      "note": ""
+    },
+    {
+      "title": "Behave: The Biology of Humans at Our Best and Worst",
+      "creator": "Robert M. Sapolsky",
+      "year": "2017",
+      "status": "next",
+      "color": "#2B3A4A",
+      "source": "https://covers.openlibrary.org/b/id/8814831-L.jpg",
+      "note": ""
     }
   ],
   "watchlist": [
@@ -851,6 +878,36 @@
       "status": "queued",
       "color": "#24292E",
       "source": "https://static.tvmaze.com/uploads/images/original_untouched/29/74582.jpg",
+      "note": ""
+    },
+    {
+      "title": "Gattaca",
+      "creator": "Andrew Niccol",
+      "year": "1997",
+      "kind": "film",
+      "status": "queued",
+      "color": "#223344",
+      "wiki": "Gattaca",
+      "note": ""
+    },
+    {
+      "title": "Chernobyl",
+      "creator": "Craig Mazin",
+      "year": "2019",
+      "kind": "series",
+      "status": "queued",
+      "color": "#2E352A",
+      "wiki": "Chernobyl_(miniseries)",
+      "note": ""
+    },
+    {
+      "title": "House",
+      "creator": "David Shore",
+      "year": "2004",
+      "kind": "series",
+      "status": "queued",
+      "color": "#1E2B3A",
+      "source": "https://static.tvmaze.com/uploads/images/original_untouched/357/894990.jpg",
       "note": ""
     }
   ]
