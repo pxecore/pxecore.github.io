@@ -10,17 +10,10 @@ html.view-in-transition #view-shelf.site-view-active {
     animation: none;
 }
 
-/* Shelf view entrance cascade (matches notes/resume without delaying backdrop-filter) */
-#view-shelf.site-view-active .shelf-nav-bar {
-    animation: contentEnter 0.40s var(--ease-velvet) both;
-}
-
-#view-shelf.site-view-active .shelf-section[data-mode="books"] {
-    animation: contentEnter 0.44s var(--ease-velvet) 0.04s both;
-}
-
-#view-shelf.site-view-active .shelf-section[data-mode="cinema"] {
-    animation: contentEnter 0.48s var(--ease-velvet) 0.08s both;
+/* Shelf view entrance animation (matches site-wide view transition without delaying backdrop-filter) */
+#view-shelf.site-view-active .shelf-nav-bar,
+#view-shelf.site-view-active .shelf-section {
+    animation: contentEnter 0.34s var(--ease-velvet) both;
 }
 
 .shelf-container {
@@ -334,8 +327,8 @@ body.light-theme .shelf-arrow-btn {
     gap: 5px;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 12px 10px 0;
-    min-height: 276px;
+    padding: 18px 16px 0;
+    min-height: 282px;
     scrollbar-width: none;
     scroll-behavior: smooth;
 }
@@ -406,7 +399,7 @@ body.light-theme .shelf-ledge {
     box-shadow:
         inset 2px 0 4px rgba(255, 255, 255, 0.16),
         inset -2px 0 5px rgba(0, 0, 0, 0.35),
-        4px 8px 16px rgba(0, 0, 0, 0.38);
+        3px 6px 12px rgba(0, 0, 0, 0.32);
 }
 
 .shelf-item.is-active {
@@ -417,7 +410,33 @@ body.light-theme .shelf-ledge {
     border-radius: 4px 4px 0 0;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 16px 34px rgba(0, 0, 0, 0.46);
+        0 10px 22px rgba(0, 0, 0, 0.38);
+}
+
+html.light .shelf-item,
+body.light-theme .shelf-item {
+    border-color: rgba(45, 28, 16, 0.18);
+    box-shadow:
+        inset 2px 0 4px rgba(255, 255, 255, 0.14),
+        inset -2px 0 5px rgba(0, 0, 0, 0.25),
+        1px 0 4px rgba(45, 28, 16, 0.14);
+}
+
+html.light .shelf-item:hover:not(.is-active),
+body.light-theme .shelf-item:hover:not(.is-active) {
+    box-shadow:
+        inset 2px 0 4px rgba(255, 255, 255, 0.18),
+        inset -2px 0 5px rgba(0, 0, 0, 0.25),
+        2px 4px 10px rgba(45, 28, 16, 0.18);
+}
+
+html.light .shelf-item.is-active,
+body.light-theme .shelf-item.is-active {
+    border-color: rgba(45, 28, 16, 0.22);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        0 6px 14px rgba(45, 28, 16, 0.16),
+        0 1px 3px rgba(45, 28, 16, 0.12);
 }
 
 /* Spine View (Collapsed) */
@@ -532,7 +551,16 @@ body.light-theme .shelf-ledge {
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.24),
         inset -2px 0 3px rgba(255, 252, 244, 0.26),
-        0 14px 32px rgba(0, 0, 0, 0.45);
+        0 10px 22px rgba(0, 0, 0, 0.36);
+}
+
+html.light .shelf-section[data-mode="books"] .shelf-item.is-active,
+body.light-theme .shelf-section[data-mode="books"] .shelf-item.is-active {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset -2px 0 3px rgba(255, 252, 244, 0.24),
+        0 6px 14px rgba(45, 28, 16, 0.16),
+        0 1px 3px rgba(45, 28, 16, 0.12);
 }
 
 .shelf-section[data-mode="books"] .shelf-spine {
@@ -962,8 +990,7 @@ body.light-theme .shelf-detail-bar {
 @media (prefers-reduced-motion: reduce) {
 
     #view-shelf.site-view-active .shelf-nav-bar,
-    #view-shelf.site-view-active .shelf-section[data-mode="books"],
-    #view-shelf.site-view-active .shelf-section[data-mode="cinema"] {
+    #view-shelf.site-view-active .shelf-section {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
