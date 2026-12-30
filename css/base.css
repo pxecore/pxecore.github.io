@@ -233,7 +233,10 @@ video {
     --terminal-prompt-dark: #D8B278;
     --terminal-text-dark: #F7F3EC;
     --terminal-output-dark: #DAD2C6;
-    --card-reader-bg-dark: rgba(15, 14, 13, 0.93);
+    --card-reader-bg-dark: rgba(15, 13, 12, 0.78);
+    --card-shelf-bg-dark: rgba(15, 13, 12, 0.68);
+    --glass-blur-reading: blur(20px) saturate(1.22);
+    --glass-blur-shelf: blur(18px) saturate(1.18);
     --code-block-bg-dark: rgba(255, 255, 255, 0.045);
     --text-halo-dark: 0 1px 2px rgba(0, 0, 0, 0.45);
     --selection-bg-dark: rgba(216, 178, 120, 0.25);
@@ -259,7 +262,8 @@ video {
     --bg-secondary-light: #D8D0C2;
     --bg-elevated-light: #FFFFFF;
     --card-bg-light: rgba(246, 241, 234, 0.74);
-    --card-reader-bg-light: rgba(246, 242, 236, 0.94);
+    --card-reader-bg-light: rgba(247, 243, 236, 0.84);
+    --card-shelf-bg-light: rgba(247, 243, 236, 0.74);
     --code-block-bg-light: rgba(60, 35, 25, 0.055);
     --text-primary-light: #140D0A;
     --text-secondary-light: #291C16;
@@ -372,6 +376,7 @@ video {
     --bg-elevated: var(--bg-elevated-dark);
     --card-bg: var(--card-bg-dark);
     --card-reader-bg: var(--card-reader-bg-dark);
+    --card-shelf-bg: var(--card-shelf-bg-dark);
     --code-block-bg: var(--code-block-bg-dark);
     --text-primary: var(--text-primary-dark);
     --text-secondary: var(--text-secondary-dark);
@@ -454,6 +459,7 @@ body.light-theme {
     --bg-elevated: var(--bg-elevated-light);
     --card-bg: var(--card-bg-light);
     --card-reader-bg: var(--card-reader-bg-light);
+    --card-shelf-bg: var(--card-shelf-bg-light);
     --code-block-bg: var(--code-block-bg-light);
     --text-primary: var(--text-primary-light);
     --text-secondary: var(--text-secondary-light);
@@ -1223,6 +1229,8 @@ body.fallback-mode {
 html[data-hardware-tier="0"],
 html[data-hardware-tier="1"] {
     --liquid-glass-blur: none !important;
+    --glass-blur-reading: none !important;
+    --glass-blur-shelf: none !important;
 }
 
 html[data-hardware-tier="0"] {
